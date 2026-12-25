@@ -61,7 +61,7 @@ class InventoryItem():
         try:
             weight = float(weight)
         except ValueError:
-            raise ValueError("Input a number.")
+            raise ValueError("Weight must be a number.")
 
         if weight <= 0:
             raise ValueError("Weight cannot be negative or zero.")
@@ -84,10 +84,10 @@ class InventoryItem():
         try:
             quantity = int(str(quantity))
         except ValueError:
-            raise ValueError("Input a whole number.")
+            raise ValueError("Quantity must be a whole number.")
 
         if quantity <= 0:
-            raise ValueError("Input a whole number greater than 0.")
+            raise ValueError("Quantity must be a whole number greater than or equal to 0.")
 
         return quantity
 
@@ -107,7 +107,7 @@ class InventoryItem():
         try:
             value = float(value)
         except ValueError:
-            raise ValueError("Input a number.")
+            raise ValueError("Value must be a number.")
 
         if value <= 0:
             raise ValueError("Value cannot be negative or zero.")
@@ -167,9 +167,11 @@ def load_inventory(file_name):
 
 def write_report(skipped_report):
     with open("report.csv", "w", newline = "", encoding = "utf-8") as file:
-        writer = csv.DictWriter(file, fieldnames = ["line number", "error", "item"])
+        field_names = ["line number", "error", "item_name", "category", "quantity", "weight_in_kg", "value_in_pesos"]
+        writer = csv.DictWriter(file, fieldnames = field_names, extrasaction = "ignore")
         writer.writeheader()
-        writer.writerows(skipped_report)
+        for row in skipped_report:
+            writer.writerow({"line number": row["line number"], "error": row["error"], **row["item"]})
 
 def add_item(inventory, name, category, quantity, weight, value):
     if find_item(inventory, InventoryItem.clean_name(name)) is not None:
@@ -264,9 +266,6 @@ def remove_item(file_name, inventory):
         else:
             print("Removal Cancelled!")
 
-"""
-Helper functions
-"""
 def get_item_name(item):
     return item["item_name"].lower()
 
@@ -344,14 +343,7 @@ def show_menu():
     print("3. Remove item")
     print("0. Exit")
 
-
-
-
-"""
-Main
-"""
-
-def inventory_menu(file_name="inventory.csv"):
+def inventory_menu(file_name="inventory_test_data_10000.csv"):
 
     # load the inventory from the CSV file
     inventory = load_inventory(file_name)
@@ -407,7 +399,7 @@ def inventory_menu(file_name="inventory.csv"):
 
         # returns to the main menu
         elif choice == 0:
-            print("Returning to main menu!\n")
+            print("Thank you for using!\n")
             return
 
         # displays out of bound message
