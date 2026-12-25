@@ -1,4 +1,4 @@
-# YOUR PROJECT TITLE
+# INVENTORY MANAGEMENT SYSTEM
 #### Video Demo:  <URL HERE>
 #### Description:
 
