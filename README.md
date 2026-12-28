@@ -14,8 +14,8 @@ This program is an inventory management tool designed for people who handle data
 
 
 ## How to Run
-pip install -r requirements.txt
-python project.py
+pip install -r requirements.txt<br>
+python project.py <br>
 pytest test_project.py
 
 ## Files
