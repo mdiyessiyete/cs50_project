@@ -1,5 +1,5 @@
 # INVENTORY MANAGEMENT SYSTEM
-#### Video Demo:  <URL HERE>
+#### Video Demo:  https://youtu.be/20z8h6E1iqo
 #### Description:
 
 This program is an inventory management tool designed for people who handle data entry and inventory processing for businesses and other institutions. It allows users to load raw CSV files, check them for invalid or duplicate entries, and view, add, update, and remove items. The cleaned CSV file can then be used for further analysis. It can also serve as a useful tool for developers building applications with inventory data.
